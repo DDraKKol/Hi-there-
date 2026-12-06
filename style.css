@@ -1,0 +1,116 @@
+/* Mobile first: базові стилі - для мобільних (до 729px) */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #fff;
+  color: #1c2b3a;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+/* radio для фільтра сховані, керуємо ними через label */
+.radio { position: absolute; opacity: 0; pointer-events: none; }
+
+.page { max-width: 1400px; margin: 0 auto; padding: 10px; }
+
+h1 { margin: 10px 0 15px; font-size: 32px; font-weight: 400; text-align: left; }
+.amp { color: #e0475b; font-weight: 700; }
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "filters"
+    "gallery";
+  gap: 10px;
+}
+.filters { grid-area: filters; }
+.gallery { grid-area: gallery; }
+
+/* кнопки фільтра: 2 стовпці */
+.kinds { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 5px;
+  background: #e9ecef;
+  border: 1px solid #dde1e5;
+  border-radius: 4px;
+  cursor: pointer;
+  text-align: center;
+}
+.btn:hover { background: #dbe0e5; }
+
+/* фільтр калорій тільки на десктопі */
+.calories { display: none; }
+
+/* картки: одна під одною */
+.gallery { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.card {
+  display: flex;
+  flex-direction: column;
+  background: #f5f7f9;
+  border: 1px solid #dde1e5;
+  border-radius: 4px;
+}
+.top { display: flex; flex-direction: column; padding: 10px; gap: 8px; }
+.top img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; border-radius: 6px; display: block; }
+.name { margin: 0; font-size: 16px; font-weight: 400; }
+.cal { display: none; }
+
+/* підвал: по центру, стовпчиком */
+footer { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 15px 0; font-size: 14px; }
+footer p { margin: 0; }
+a { color: #2a6496; }
+
+/* ---------- Фільтр: працює без JavaScript ---------- */
+/* вибрано один вид: картки інших видів ховаємо */
+body:has(#f-pie:checked)    .card:not([data-kind="pie"]),
+body:has(#f-roll:checked)   .card:not([data-kind="roll"]),
+body:has(#f-cheese:checked) .card:not([data-kind="cheese"]),
+body:has(#f-pastry:checked) .card:not([data-kind="pastry"]),
+body:has(#f-cake:checked)   .card:not([data-kind="cake"]) { display: none; }
+/* активна кнопка підсвічується */
+body:has(#f-pie:checked)    label[for="f-pie"],
+body:has(#f-roll:checked)   label[for="f-roll"],
+body:has(#f-cheese:checked) label[for="f-cheese"],
+body:has(#f-pastry:checked) label[for="f-pastry"],
+body:has(#f-cake:checked)   label[for="f-cake"] { background: #e0475b; color: #fff; border-color: #e0475b; }
+
+/* ---------- Планшет: від 730px до 1200px ---------- */
+@media (min-width: 730px) {
+  h1 { text-align: center; font-size: 42px; }
+  .kinds { grid-template-columns: repeat(3, 1fr); }
+  .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .card:hover { box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.35); }
+  footer { flex-direction: row; justify-content: space-between; align-items: flex-end; padding: 15px 10px; }
+  .contacts { max-width: 150px; }
+}
+
+/* ---------- Десктоп: більше 1200px ---------- */
+@media (min-width: 1201px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 290px;
+    grid-template-areas: "gallery filters";
+    gap: 15px;
+    align-items: start;
+  }
+  .gallery { gap: 15px; align-items: stretch; }   /* картки одного ряду однакової висоти */
+  .filters { background: #f5f7f9; border: 1px solid #dde1e5; border-radius: 4px; padding: 10px 20px 20px; text-align: center; }
+  .calories { display: block; }
+  .calories h2 { margin: 0 0 20px; font-size: 16px; font-weight: 400; }
+  .range { position: relative; height: 2px; background: #a7b3bf; margin: 0 5px 25px; }
+  .dot { position: absolute; top: -5px; width: 12px; height: 12px; border-radius: 50%; background: #1c2b3a; }
+  .dot1 { left: 0; }
+  .dot2 { left: 50%; }
+  .calories p { margin: 0 0 25px; font-size: 15px; }
+  .kinds { grid-template-columns: 1fr; gap: 20px; }
+  .btn { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); }
+
+  .card { display: grid; grid-template-rows: 165px 1fr; }
+  .top { flex-direction: row; gap: 10px; padding: 12px; }
+  .top img { width: 55%; max-width: 182px; height: 136px; flex: none; aspect-ratio: auto; border-radius: 0; }  /* фото однакового розміру, обрізаються знизу */
+  .name { font-size: 16px; }
+  .cal { display: block; margin: 0; padding: 15px 12px; border-top: 1px solid #dde1e5; }  /* лінія на однаковому рівні */
+  footer { padding: 15px 0; align-items: center; }
+  .contacts { max-width: none; }
+}

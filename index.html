@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тортики &amp; Тістечка</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<input type="radio" name="kind" id="f-pie" class="radio">
+<input type="radio" name="kind" id="f-roll" class="radio">
+<input type="radio" name="kind" id="f-cheese" class="radio">
+<input type="radio" name="kind" id="f-pastry" class="radio">
+<input type="radio" name="kind" id="f-cake" class="radio">
+<input type="radio" name="kind" id="f-all" class="radio" checked>
+
+<div class="page">
+  <header>
+    <h1>Тортики <span class="amp">&amp;</span> Тістечка</h1>
+  </header>
+
+  <div class="layout">
+    <aside class="filters">
+      <div class="calories">
+        <h2>Калорії у порції</h2>
+        <div class="range"><span class="dot dot1"></span><span class="dot dot2"></span></div>
+        <p>Від 0 до 400 кКал</p>
+      </div>
+      <div class="kinds">
+        <label for="f-pie" class="btn">Пиріг</label>
+        <label for="f-roll" class="btn">Рулет</label>
+        <label for="f-cheese" class="btn">Сирники</label>
+        <label for="f-pastry" class="btn">Тістечко</label>
+        <label for="f-cake" class="btn">Торт</label>
+        <label for="f-all" class="btn">Скинути фільтр</label>
+      </div>
+    </aside>
+
+    <main class="gallery">
+      <article class="card" data-kind="cake">
+        <div class="top">
+          <img src="images/smetankovyi.jpg" alt="Торт Сметанковий">
+          <h2 class="name">Торт:<br><b>Сметанковий</b></h2>
+        </div>
+        <p class="cal">Калорії у порції 265 кКал</p>
+      </article>
+      <article class="card" data-kind="pastry">
+        <div class="top">
+          <img src="images/mafin.jpg" alt="Тістечко Мафін">
+          <h2 class="name">Тістечко:<br><b>Мафін</b></h2>
+        </div>
+        <p class="cal">Калорії у порції 305 кКал</p>
+      </article>
+      <article class="card" data-kind="cheese">
+        <div class="top">
+          <img src="images/try-yagody.jpg" alt="Сирники Три ягоди">
+          <h2 class="name">Сирники:<br><b>Три ягоди</b></h2>
+        </div>
+        <p class="cal">Калорії у порції 450 кКал</p>
+      </article>
+      <article class="card" data-kind="cake">
+        <div class="top">
+          <img src="images/smachnyi.jpg" alt="Торт Смачний">
+          <h2 class="name">Торт:<br><b>Смачний</b></h2>
+        </div>
+        <p class="cal">Калорії у порції 523 кКал</p>
+      </article>
+      <article class="card" data-kind="roll">
+        <div class="top">
+          <img src="images/sviatkovyi.jpg" alt="Рулет Святковий">
+          <h2 class="name">Рулет:<br><b>Святковий</b></h2>
+        </div>
+        <p class="cal">Калорії у порції 380 кКал</p>
+      </article>
+      <article class="card" data-kind="pie">
+        <div class="top">
+          <img src="images/sviato-u-babusi.jpg" alt="Пиріг Свято у бабусі">
+          <h2 class="name">Пиріг:<br><b>Свято у бабусі</b></h2>
+        </div>
+        <p class="cal">Калорії у порції 298 кКал</p>
+      </article>
+      <article class="card" data-kind="cake">
+        <div class="top">
+          <img src="images/vedmedyk.jpg" alt="Торт Ведмедик">
+          <h2 class="name">Торт:<br><b>Ведмедик</b></h2>
+        </div>
+        <p class="cal">Калорії у порції 600 кКал</p>
+      </article>
+      <article class="card" data-kind="pastry">
+        <div class="top">
+          <img src="images/zhyvi-kvity.jpg" alt="Тістечко Живі квіти">
+          <h2 class="name">Тістечко:<br><b>Живі квіти</b></h2>
+        </div>
+        <p class="cal">Калорії у порції 438 кКал</p>
+      </article>
+      <article class="card" data-kind="pastry">
+        <div class="top">
+          <img src="images/lymonne.jpg" alt="Тістечко Лимонне з маком">
+          <h2 class="name">Тістечко:<br><b>Лимонне з маком</b></h2>
+        </div>
+        <p class="cal">Калорії у порції 348 кКал</p>
+      </article>
+    </main>
+  </div>
+
+  <footer>
+    <p class="contacts">Контакти: <a href="mailto:tortik@smakota.ua">tortik@smakota.ua</a></p>
+    <p class="copy">&copy; 2019 Smakota</p>
+  </footer>
+</div>
+</body>
+</html>
